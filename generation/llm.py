@@ -7,8 +7,8 @@ from config import Settings
 from generation.prompts import (
     CLOSING_CITATIONS,
     IDK,
-    SYSTEM_PROMPT,
     build_user_prompt,
+    system_prompt,
 )
 from retrieval.embeddings import Embedder
 from retrieval.store import Hit
@@ -43,7 +43,9 @@ def openai_client(settings: Settings, provider: str):
 
 
 class OpenAIGenerator:
-    def __init__(self, client, model: str, max_tokens: int, provider: str = "openai"):
+    def __init__(self, client, model: str, max_tokens: int, subject: str,
+                 provider: str = "openai"):
+        self._system = system_prompt(subject)
         self._client = client
         self._model = model
         self._max_tokens = max_tokens
@@ -58,7 +60,7 @@ class OpenAIGenerator:
                 temperature=0,
                 max_tokens=self._max_tokens,
                 messages=[
-                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "system", "content": self._system},
                     {"role": "user", "content": build_user_prompt(question, hits)},
                 ],
             )
@@ -70,7 +72,8 @@ class OpenAIGenerator:
 class LocalGenerator:
     """A small instruct model run in-process with transformers. No API key, CPU friendly."""
 
-    def __init__(self, model: str, max_tokens: int):
+    def __init__(self, model: str, max_tokens: int, subject: str):
+        self._system = system_prompt(subject)
         self.name = f"local:{model}"
         self._model_name = model
         self._max_tokens = max_tokens
@@ -89,7 +92,7 @@ class LocalGenerator:
 
     def generate(self, question: str, hits: list[Hit]) -> str:
         messages = [
-            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "system", "content": self._system},
             {"role": "user",
              "content": build_user_prompt(question, hits, CLOSING_CITATIONS)},
         ]
@@ -119,7 +122,8 @@ class ExtractiveGenerator:
                 flat = " ".join(block.split())
                 for sentence in re.split(r"(?<=[.!?])\s+", flat):
                     sentence = re.sub(r"^(?:[-*]|\d+\.)\s+", "", sentence)
-                    if 40 <= len(sentence) <= 400 and sentence not in seen:
+                    lead_in = sentence.endswith(":")  # introduces a list; says nothing alone
+                    if 40 <= len(sentence) <= 400 and not lead_in and sentence not in seen:
                         seen.add(sentence)
                         candidates.append((number, sentence))
         if not candidates:
@@ -137,7 +141,8 @@ def build_generator(settings: Settings, embedder: Embedder) -> Generator:
     if settings.llm_provider == "extractive":
         return ExtractiveGenerator(embedder)
     if settings.llm_provider == "local":
-        return LocalGenerator(settings.local_model, settings.max_answer_tokens)
+        return LocalGenerator(settings.local_model, settings.max_answer_tokens,
+                              settings.active.subject)
     provider = settings.llm_provider
     model = settings.openai_model
     if provider == "azure":
@@ -145,4 +150,4 @@ def build_generator(settings: Settings, embedder: Embedder) -> Generator:
         if not model:
             raise LLMError("Set AZURE_OPENAI_DEPLOYMENT in .env")
     return OpenAIGenerator(openai_client(settings, provider), model,
-                           settings.max_answer_tokens, provider)
+                           settings.max_answer_tokens, settings.active.subject, provider)

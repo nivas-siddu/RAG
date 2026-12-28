@@ -5,6 +5,8 @@ services:
     env_file:
       - path: .env
         required: false
+    environment:
+      COLLECTION: ${COLLECTION:-kubernetes-security}
     ports:
       - "8000:8000"
     volumes:
@@ -21,6 +23,7 @@ services:
               "--server.headless=true", "--browser.gatherUsageStats=false"]
     environment:
       API_URL: http://api:8000
+      COLLECTION: ${COLLECTION:-kubernetes-security}
     ports:
       - "8501:8501"
     depends_on:

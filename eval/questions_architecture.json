@@ -1,0 +1,32 @@
+{
+  "in_scope": [
+    {"q": "When should I use the circuit breaker pattern?", "doc": ["pattern-circuit-breaker", "microservices-implement-circuit-breaker-pattern", "cloud-native-application-resiliency-patterns"], "answer_contains": "circuit breaker"},
+    {"q": "What is the difference between Strategy and State?", "doc": ["pattern-state", "pattern-strategy"], "answer_contains": "state"},
+    {"q": "What are the trade-offs of database sharding?", "doc": ["system-design-primer", "pattern-sharding"], "answer_contains": "shard"},
+    {"q": "How does the API gateway pattern compare with direct client-to-microservice calls?", "doc": ["microservices-direct-client-to-microservice-communication-versus-the-api-gateway-pattern", "cloud-native-communication-patterns"], "answer_contains": "gateway"},
+    {"q": "Why should retries use exponential backoff?", "doc": ["microservices-implement-retries-exponential-backoff", "pattern-retry", "cloud-native-application-resiliency-patterns"], "answer_contains": "exponential"},
+    {"q": "How does a saga keep data consistent across services?", "doc": ["pattern-saga", "cloud-native-distributed-data"], "answer_contains": "compensat"},
+    {"q": "What problem does CQRS solve?", "doc": ["pattern-command-query-responsibility-segregation", "microservices-apply-simplified-microservice-cqrs-ddd-patterns", "cloud-native-distributed-data"], "answer_contains": "read"},
+    {"q": "What is event sourcing?", "doc": ["pattern-event-sourcing", "cloud-native-distributed-data"], "answer_contains": "event"},
+    {"q": "Explain the CAP theorem.", "doc": ["system-design-primer"], "answer_contains": "partition tolerance"},
+    {"q": "What is the difference between cache-aside and write-through caching?", "doc": ["system-design-primer", "cloud-native-azure-caching"], "answer_contains": "write-through"},
+    {"q": "Why should each microservice own its own data?", "doc": ["microservices-data-sovereignty-per-microservice", "cloud-native-distributed-data", "microservices-microservices-architecture"], "answer_contains": "own"},
+    {"q": "What does a service mesh do?", "doc": ["cloud-native-service-mesh-communication-infrastructure"], "answer_contains": "mesh"},
+    {"q": "When would I use an abstract factory instead of a factory method?", "doc": ["pattern-abstract-factory", "pattern-factory-method"], "answer_contains": "factor"},
+    {"q": "How does the decorator pattern add behaviour to an object?", "doc": ["pattern-decorator"], "answer_contains": "wrap"},
+    {"q": "What are the pillars of observability for cloud-native apps?", "doc": ["cloud-native-observability-patterns"], "answer_contains": "log"},
+    {"q": "What is infrastructure as code?", "doc": ["cloud-native-infrastructure-as-code"], "answer_contains": "infrastructure"},
+    {"q": "How do load balancers differ at layer 4 and layer 7?", "doc": ["system-design-primer"], "answer_contains": "layer 7"},
+    {"q": "What are the risks of using a singleton?", "doc": ["pattern-singleton"], "answer_contains": "global"}
+  ],
+  "out_of_scope": [
+    "What is the capital of France?",
+    "How do I bake a chocolate cake?",
+    "What was Infosys revenue last year?",
+    "Who won the 2022 football World Cup?",
+    "What is a good mutual fund for retirement?",
+    "How do I centre a div in CSS?",
+    "How do I fine-tune a large language model with LoRA?",
+    "How do I renew my passport?"
+  ]
+}

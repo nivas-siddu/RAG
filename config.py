@@ -7,6 +7,8 @@ from typing import Literal
 from pydantic import SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from collections_config import COLLECTIONS, Collection
+
 ROOT = Path(__file__).resolve().parent
 
 
@@ -15,9 +17,11 @@ class Settings(BaseSettings):
         env_file=ROOT / ".env", env_file_encoding="utf-8", extra="ignore"
     )
 
-    # Paths
-    data_dir: Path = ROOT / "data" / "raw"
-    index_dir: Path = ROOT / "data" / "index"
+    # Which knowledge base to serve (see collections_config.py)
+    collection: Literal["kubernetes-security", "architecture-patterns"] = "kubernetes-security"
+    # Default to the collection's own folders
+    data_dir: Path | None = None
+    index_dir: Path | None = None
 
     # Chunking (token counts come from the embedding model's tokenizer)
     chunk_size: int = 900
@@ -37,7 +41,7 @@ class Settings(BaseSettings):
     # Retrieval
     top_k: int = 4
     # Cosine similarity below which we refuse to answer. Calibrate with eval/evaluate.py.
-    min_similarity: float = 0.45
+    min_similarity: float | None = None  # defaults to the collection's value
 
     # Generation
     llm_provider: Literal["extractive", "openai", "azure", "local"] = "extractive"
@@ -53,11 +57,21 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _check_sizes(self) -> "Settings":
+        chosen = COLLECTIONS[self.collection]
+        self.data_dir = self.data_dir or chosen.data_dir
+        self.index_dir = self.index_dir or chosen.index_dir
+        if self.min_similarity is None:
+            self.min_similarity = chosen.min_similarity
         if not 0 <= self.chunk_overlap < self.chunk_size:
             raise ValueError("CHUNK_OVERLAP must be >= 0 and smaller than CHUNK_SIZE")
         if not 0 <= self.window_overlap < self.window_tokens:
             raise ValueError("WINDOW_OVERLAP must be >= 0 and smaller than WINDOW_TOKENS")
         return self
+
+
+    @property
+    def active(self) -> Collection:
+        return COLLECTIONS[self.collection]
 
 
 @lru_cache

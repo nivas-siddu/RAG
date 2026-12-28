@@ -1,4 +1,4 @@
-"""Download the corpus into data/raw. Usage: python -m ingestion.fetch"""
+"""Download the active collection. Usage: COLLECTION=<name> python -m ingestion.fetch"""
 
 import hashlib
 import json
@@ -8,7 +8,7 @@ from pathlib import Path
 import requests
 
 from config import get_settings
-from ingestion.sources import BASE_URL, COMMIT, PAGES, SITE_URL, doc_id
+from ingestion.sources import LICENCE_FILES, SOURCES
 
 
 def download(url: str, session: requests.Session, retries: int = 3) -> bytes:
@@ -23,31 +23,30 @@ def download(url: str, session: requests.Session, retries: int = 3) -> bytes:
     raise AssertionError("unreachable")
 
 
-def fetch_all(data_dir: Path) -> int:
+def fetch_all(collection: str, data_dir: Path) -> list[str]:
+    """Download every document. A missing page is reported, not fatal. Returns failures."""
     data_dir.mkdir(parents=True, exist_ok=True)
-    manifest = []
+    manifest, failed = [], []
     with requests.Session() as session:
-        for page in PAGES:
-            content = download(f"{BASE_URL}/{page}.md", session)
-            filename = f"{doc_id(page)}.md"
-            (data_dir / filename).write_bytes(content)
-            manifest.append(
-                {
-                    "file": filename,
-                    "url": f"{SITE_URL}/{page}/",
-                    "sha256": hashlib.sha256(content).hexdigest(),
-                }
-            )
-            print(f"  {filename:45s} {len(content):>8,} bytes")
-    (data_dir / "manifest.json").write_text(
-        json.dumps({"commit": COMMIT, "license": "CC BY 4.0", "documents": manifest}, indent=2)
-    )
-    return len(manifest)
+        for source in SOURCES[collection]():
+            try:
+                content = download(source.download, session)
+            except requests.RequestException:
+                failed.append(source.filename)
+                continue
+            (data_dir / source.filename).write_bytes(content)
+            manifest.append({"file": source.filename, "url": source.url,
+                             "sha256": hashlib.sha256(content).hexdigest()})
+        for name, url in LICENCE_FILES.get(collection, {}).items():
+            (data_dir / "licenses").mkdir(exist_ok=True)
+            (data_dir / "licenses" / name).write_bytes(download(url, session))
+    (data_dir / "manifest.json").write_text(json.dumps({"documents": manifest}, indent=2))
+    print(f"Fetched {len(manifest)} documents into {data_dir}.")
+    return failed
 
 
 if __name__ == "__main__":
-    try:
-        count = fetch_all(get_settings().data_dir)
-    except requests.RequestException as exc:
-        sys.exit(f"Download failed: {exc}")
-    print(f"Fetched {count} documents.")
+    settings = get_settings()
+    missing = fetch_all(settings.collection, settings.data_dir)
+    if missing:
+        sys.exit(f"Download failed for: {', '.join(missing)}")

@@ -57,6 +57,10 @@ def _replace_shortcode(match: re.Match) -> str:
 def clean_markdown(text: str) -> str:
     text = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
     text = _SHORTCODE.sub(_replace_shortcode, text)
+    # Microsoft Learn extensions: image/zone directives, includes, callout markers
+    text = re.sub(r"^[ \t]*:::.*$", "", text, flags=re.MULTILINE)
+    text = re.sub(r"\[!(?:INCLUDE|div)[^\]]*\](?:\([^)]*\))?", "", text)
+    text = re.sub(r"\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]", lambda m: m[1].title() + ":", text)
     text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)  # images
     text = re.sub(r"\[([^\]]+)\]\([^)\s]+\)", r"\1", text)  # keep link text only
     text = re.sub(r"</?(?:div|span|a|br|table|thead|tbody|tr|td|th|caption)\b[^>]*>", " ", text)

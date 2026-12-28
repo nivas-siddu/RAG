@@ -14,25 +14,21 @@ import streamlit as st  # noqa: E402
 
 API_URL = os.getenv("API_URL", "").rstrip("/")
 
-EXAMPLES = [
-    "Are Kubernetes Secrets encrypted by default?",
-    "What is the difference between a Role and a ClusterRole?",
-    "What happens when a pod has no NetworkPolicy selecting it?",
-    "What is the capital of France?",
-]
+# Hosted deployments keep settings in Streamlit secrets; config.py reads env vars.
+try:
+    for key, value in st.secrets.items():
+        if isinstance(value, str):
+            os.environ.setdefault(key, value)
+except FileNotFoundError:  # no secrets.toml: local run
+    pass
+
+from config import get_settings  # noqa: E402
+
+collection = get_settings().active
 
 
 @st.cache_resource(show_spinner="Loading models and index (first run takes a minute)...")
 def local_pipeline():
-    # Hosted deployments keep settings in Streamlit secrets; config.py reads env vars.
-    try:
-        for key, value in st.secrets.items():
-            if isinstance(value, str):
-                os.environ.setdefault(key, value)
-    except FileNotFoundError:  # no secrets.toml: local run
-        pass
-
-    from config import get_settings
     from generation.pipeline import create_pipeline
 
     return create_pipeline(get_settings(), build_if_missing=True)
@@ -68,15 +64,15 @@ def render(result: dict) -> None:
             st.text(source["text"])
 
 
-st.set_page_config(page_title="Kubernetes Security Q&A", page_icon="🔎")
-st.title("Kubernetes Security Q&A")
-st.caption("Answers from 21 official documentation pages, with the passages they came from.")
+st.set_page_config(page_title=collection.title, page_icon="🔎")
+st.title(collection.title)
+st.caption(collection.caption)
 
 history = st.session_state.setdefault("history", [])
 with st.sidebar:
     st.subheader("Try asking")
     picked = None
-    for example in EXAMPLES:
+    for example in collection.examples:
         if st.button(example, use_container_width=True):
             picked = example
 
@@ -86,7 +82,7 @@ for past in history:
     with st.chat_message("assistant"):
         render(past)
 
-question = st.chat_input("Ask about RBAC, Secrets, network policies, admission control...")
+question = st.chat_input(collection.placeholder)
 question = question or picked
 if question:
     with st.chat_message("user"):

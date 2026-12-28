@@ -13,9 +13,6 @@ from ingestion.index import build_index
 from retrieval.embeddings import build_embedder
 from retrieval.store import VectorStore
 
-QUESTIONS = Path(__file__).with_name("questions.json")
-
-
 def evaluate(settings, embedder, label: str, questions: dict) -> VectorStore:
     store = VectorStore(Path(tempfile.mkdtemp()), embedder)
     stats = build_index(settings, embedder, store)
@@ -60,7 +57,7 @@ def tail_probe(store: VectorStore, embedder) -> tuple[int, int]:
 def main() -> None:
     settings = get_settings()
     embedder = build_embedder(settings)
-    questions = json.loads(QUESTIONS.read_text())
+    questions = json.loads(settings.active.questions.read_text())
 
     print(f"Embeddings: {embedder.name}; {len(questions['in_scope'])} in-scope questions\n")
     naive = settings.model_copy(update={"window_tokens": 100_000, "window_overlap": 0})

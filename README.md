@@ -48,6 +48,30 @@ For generated answers, copy `.env.example` to `.env` and set `LLM_PROVIDER`:
 PyTorch), `openai` and `azure`. After changing it, run `python -m ingestion.index` and re-calibrate
 `MIN_SIMILARITY`.
 
+## Knowledge bases
+
+The same code serves separate knowledge bases, each with its own corpus, index and threshold.
+
+| `COLLECTION` | Contents | Threshold | Eval: right page in top 4 |
+|---|---|---|---|
+| `kubernetes-security` (default) | 21 Kubernetes security pages | 0.45 | 17/18 |
+| `architecture-patterns` | 60 documents: cloud-native and microservices (.NET docs), 31 design patterns, system design primer | 0.40 | 17/18 |
+
+```bash
+streamlit run app/architecture.py
+```
+
+With Docker: `COLLECTION=architecture-patterns docker compose up --build`.
+
+For `architecture-patterns`, in-scope questions scored at least 0.48 and out-of-scope ones at most
+0.30. Those out-of-scope questions are far from the topic; a closer one may pass the gate. The
+default `extractive` mode often quotes definitions for "when should I" questions, so use an LLM for
+advice and comparisons. This collection has not been tested with the local or hosted LLMs.
+
+To add a collection, register it in `collections_config.py`, list its pinned sources in
+`ingestion/sources.py`, run `python -m ingestion.fetch`, and calibrate it with
+`python -m eval.evaluate`.
+
 ## Host it on Streamlit Community Cloud
 
 At [share.streamlit.io](https://share.streamlit.io), create an app from this repository with
@@ -57,6 +81,8 @@ entrypoint `app/main.py`, choose Python 3.13 under *Advanced settings*, and past
 EMBEDDING_PROVIDER = "onnx"
 LLM_PROVIDER = "extractive"
 ```
+
+To host the architecture collection, create a second app with entrypoint `app/architecture.py`.
 
 For generated answers use `LLM_PROVIDER = "openai"` and add `OPENAI_API_KEY`. The app then spends
 your API credit for anyone who can open it, so set a spending limit or keep the app private.

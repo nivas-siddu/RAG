@@ -2,7 +2,8 @@ from retrieval.store import Hit
 
 IDK = "I don't know based on the indexed documents."
 
-SYSTEM_PROMPT = f"""You answer questions about Kubernetes security using only the numbered sources.
+def system_prompt(subject: str) -> str:
+    return f"""You answer questions about {subject} using only the numbered sources.
 
 Rules:
 - Use only facts stated in the sources. Do not use outside knowledge.

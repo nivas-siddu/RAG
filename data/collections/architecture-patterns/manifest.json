@@ -1,0 +1,304 @@
+{
+  "documents": [
+    {
+      "file": "cloud-native-definition.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/cloud-native/definition.md",
+      "sha256": "adbcdc14e5f3de7e6476fb8dcb76f0147ab12f068efba80a3199074ead2ee3bd"
+    },
+    {
+      "file": "cloud-native-scale-applications.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/cloud-native/scale-applications.md",
+      "sha256": "d3acef05ec88e6bdaf30798bb6cdb516f3cc7bfc95df72df988b86c51812e23f"
+    },
+    {
+      "file": "cloud-native-communication-patterns.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/cloud-native/communication-patterns.md",
+      "sha256": "0c5566a7ebd72f8a8a53e159fd2c751ad478feb4118bddd9677b5fb74e0ed34e"
+    },
+    {
+      "file": "cloud-native-service-to-service-communication.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/cloud-native/service-to-service-communication.md",
+      "sha256": "c6b9d4e7738e9aba0e5c1b6b221fbaebdec5e2f5c9ccd8e42dfc0152e4f110cd"
+    },
+    {
+      "file": "cloud-native-service-mesh-communication-infrastructure.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/cloud-native/service-mesh-communication-infrastructure.md",
+      "sha256": "de6088da735fe8c0c7704ee0b9b12d4025dcca407c016566fab99f52c9bb3da0"
+    },
+    {
+      "file": "cloud-native-distributed-data.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/cloud-native/distributed-data.md",
+      "sha256": "8db9f9273fb3dbc9b0c294b70adeec41ea49c49d147bb9a03e1e02b32fc589ca"
+    },
+    {
+      "file": "cloud-native-relational-vs-nosql-data.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/cloud-native/relational-vs-nosql-data.md",
+      "sha256": "c6a4c5c61b1360fde15bce8b8c8f1df01cc20ad1d24ba877b47502fbed0d6328"
+    },
+    {
+      "file": "cloud-native-azure-caching.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/cloud-native/azure-caching.md",
+      "sha256": "9b8d4fd6d78a3171e2478b847972564a18f4e8c0e049a64d6a1a670f632c4ebe"
+    },
+    {
+      "file": "cloud-native-resiliency.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/cloud-native/resiliency.md",
+      "sha256": "10b9bb3c3b682c879982ab2afbad56b49ffde290b6c1a564ff91a15da2c38d89"
+    },
+    {
+      "file": "cloud-native-application-resiliency-patterns.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/cloud-native/application-resiliency-patterns.md",
+      "sha256": "3c1c093375a6a65211fe04242945bddae72552b0a6d3b0cd1fcab6a2b445bb44"
+    },
+    {
+      "file": "cloud-native-resilient-communications.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/cloud-native/resilient-communications.md",
+      "sha256": "36aebb52d1b581e78e331c29b9b4423d043dbede58cda7b542f3969555c403ad"
+    },
+    {
+      "file": "cloud-native-observability-patterns.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/cloud-native/observability-patterns.md",
+      "sha256": "66dcba27531e65ee8d2790f17b3f7131a3d545d9b33293c7a8729d0ad3a1035c"
+    },
+    {
+      "file": "cloud-native-identity.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/cloud-native/identity.md",
+      "sha256": "5ad6b8a0b3173580004fce7782649dff282bb4eee1b65ac340db12f3855faec3"
+    },
+    {
+      "file": "cloud-native-infrastructure-as-code.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/cloud-native/infrastructure-as-code.md",
+      "sha256": "bd0a4aa4cc22bb4098087ba3caf5ff9b81656f4433044849cd7f21cc144e6d61"
+    },
+    {
+      "file": "cloud-native-devops.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/cloud-native/devops.md",
+      "sha256": "420ed167548989470e8e3421b0391240b3f1130d50ff876918f54cbec95445ec"
+    },
+    {
+      "file": "cloud-native-feature-flags.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/cloud-native/feature-flags.md",
+      "sha256": "d99eef241b06b29814f6d3dcd2efc77c67c6ce3fae80e10c7107ea8ad2939355"
+    },
+    {
+      "file": "microservices-microservices-architecture.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/microservices/architect-microservice-container-applications/microservices-architecture.md",
+      "sha256": "069dbced01e54d558e84b8620b4241e8cc03a0da68bcd15424a4cc6463346368"
+    },
+    {
+      "file": "microservices-data-sovereignty-per-microservice.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/microservices/architect-microservice-container-applications/data-sovereignty-per-microservice.md",
+      "sha256": "e9f5e49ad170697298ef7721cb744b5335139e8ef31a5fcac677c5dd3ab03c27"
+    },
+    {
+      "file": "microservices-identify-microservice-domain-model-boundaries.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/microservices/architect-microservice-container-applications/identify-microservice-domain-model-boundaries.md",
+      "sha256": "a6cb82f3af4c039be8d7731eab64330a5bf672b09d1ab237243949027f8deabc"
+    },
+    {
+      "file": "microservices-direct-client-to-microservice-communication-versus-the-api-gateway-pattern.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/microservices/architect-microservice-container-applications/direct-client-to-microservice-communication-versus-the-api-gateway-pattern.md",
+      "sha256": "72a1bb897f79060044c1d196924d766df3c233a9424b71717f64b94b94332b0c"
+    },
+    {
+      "file": "microservices-communication-in-microservice-architecture.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/microservices/architect-microservice-container-applications/communication-in-microservice-architecture.md",
+      "sha256": "00a763ed76222e769b93efaf0280c5e2ae00ce8b8315b971009463b0d0717fa6"
+    },
+    {
+      "file": "microservices-asynchronous-message-based-communication.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/microservices/architect-microservice-container-applications/asynchronous-message-based-communication.md",
+      "sha256": "379c74c5986c306f093dbd36d68a448d255046f6f7232f2374a195da24e514d0"
+    },
+    {
+      "file": "microservices-apply-simplified-microservice-cqrs-ddd-patterns.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/microservices/microservice-ddd-cqrs-patterns/apply-simplified-microservice-cqrs-ddd-patterns.md",
+      "sha256": "7001bc7662b3870e074403ffb500df9e31b142e7e4f9cab25c5a797a1b42c09b"
+    },
+    {
+      "file": "microservices-ddd-oriented-microservice.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/microservices/microservice-ddd-cqrs-patterns/ddd-oriented-microservice.md",
+      "sha256": "ba9f77ed0ef1afe0047d2dbf86ab07770693b3e4344af57d7e7ebde3929df235"
+    },
+    {
+      "file": "microservices-domain-events-design-implementation.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/microservices/microservice-ddd-cqrs-patterns/domain-events-design-implementation.md",
+      "sha256": "ad0512a9aba0eb852175e09d0778fb425b0be0a6cf77584fe6d94d5e1fef68d6"
+    },
+    {
+      "file": "microservices-partial-failure-strategies.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/microservices/implement-resilient-applications/partial-failure-strategies.md",
+      "sha256": "f2b374fa4c93da5690c1bb3c22e09628d4f589218697032bd6433047fd53f5f7"
+    },
+    {
+      "file": "microservices-implement-retries-exponential-backoff.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/microservices/implement-resilient-applications/implement-retries-exponential-backoff.md",
+      "sha256": "0a664b8ec99a4ba97d1061933620ff8d0907588780ab9b81d479af23dcbd03d5"
+    },
+    {
+      "file": "microservices-implement-circuit-breaker-pattern.md",
+      "url": "https://github.com/dotnet/docs/blob/25862682b8bbf636580ab70f6b28eb39bac8b08a/docs/architecture/microservices/implement-resilient-applications/implement-circuit-breaker-pattern.md",
+      "sha256": "bf5ab2b96169fd228bbc9520b3094419514fcca6b7acaa61cc375c252804c3f5"
+    },
+    {
+      "file": "pattern-singleton.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/singleton/README.md",
+      "sha256": "2ab1a505892b2061cad65f9480ab21a81052d9269f2792355b146e4661899e5a"
+    },
+    {
+      "file": "pattern-factory-method.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/factory-method/README.md",
+      "sha256": "afc79037bdc4d28cbde57b16d09f353cd809b3eb89f80a2064f31cfa151c07b3"
+    },
+    {
+      "file": "pattern-abstract-factory.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/abstract-factory/README.md",
+      "sha256": "5d5f244335ce47537a1d1a5cd16af425ac979a8b236692482bb3a0666cf24e4d"
+    },
+    {
+      "file": "pattern-builder.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/builder/README.md",
+      "sha256": "364dc6dcc873be79a3a872e6e38590a6ec501dc0fb1de2f8d87744d82223b9de"
+    },
+    {
+      "file": "pattern-adapter.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/adapter/README.md",
+      "sha256": "b7c8530d4f88eaa79c7ff82b46c38144cc244f32920abd8d069f5231b2090498"
+    },
+    {
+      "file": "pattern-decorator.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/decorator/README.md",
+      "sha256": "bfaedcc8e7bfeba9984e8b1c7b47937017c9993cf04beb34a2abcab16f4d3422"
+    },
+    {
+      "file": "pattern-facade.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/facade/README.md",
+      "sha256": "60af34dc20c7474eebe00427c7af3e9e183682e22c019bff924dd13e74828b60"
+    },
+    {
+      "file": "pattern-proxy.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/proxy/README.md",
+      "sha256": "e70953782802f2587677f1bf20de8d834dadbe302935e329944e5ac87ab5d714"
+    },
+    {
+      "file": "pattern-composite.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/composite/README.md",
+      "sha256": "933013d80ea78c8669c384d8639f710376117e2dc105e6d320061402836db86f"
+    },
+    {
+      "file": "pattern-bridge.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/bridge/README.md",
+      "sha256": "ddf2d34ba31db7c9978a713b34a2bb72521604e01c8280a5b59e4d1e91a137ab"
+    },
+    {
+      "file": "pattern-flyweight.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/flyweight/README.md",
+      "sha256": "f9fc5929bd615bfbfce93cb268d7a3083df0613eb0fc5fd2a77d2b6c94be5bad"
+    },
+    {
+      "file": "pattern-observer.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/observer/README.md",
+      "sha256": "993390f253800fa9f935b1d612dcb13105f7349f0a0487dc21d3450e75892ecb"
+    },
+    {
+      "file": "pattern-strategy.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/strategy/README.md",
+      "sha256": "26135a378e6d2f88b427583149ca7755585a79f5283ddb8015d7167c07d94979"
+    },
+    {
+      "file": "pattern-command.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/command/README.md",
+      "sha256": "07ccbe010de40e738232ab985b23c7d306416e2ecbe123d9a95436b11c0a6f2b"
+    },
+    {
+      "file": "pattern-state.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/state/README.md",
+      "sha256": "389fa3b6f87dd36b4489cf00d614e78afbd203bec6206bd47d2477cac0385a84"
+    },
+    {
+      "file": "pattern-template-method.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/template-method/README.md",
+      "sha256": "b37bad1d614f26103e3b98c61ed61f8cb7fbdd3626d9cd95c52056247ccae605"
+    },
+    {
+      "file": "pattern-chain-of-responsibility.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/chain-of-responsibility/README.md",
+      "sha256": "fa19a8e407c16fc7259485efefcabff4776fb30fc6eadc6719bda26898c0487a"
+    },
+    {
+      "file": "pattern-iterator.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/iterator/README.md",
+      "sha256": "23eb6451a8b2f3977b370d147004061a97f1c051076d654beec409ac8dc758c7"
+    },
+    {
+      "file": "pattern-mediator.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/mediator/README.md",
+      "sha256": "bf2909453bae9aa040b469f4213bac4cd94a327ad38e433a2aa0934221b0c4af"
+    },
+    {
+      "file": "pattern-memento.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/memento/README.md",
+      "sha256": "6dc7fda6e3fb3eeb548a986fa832578528fa6bc598e426a88d744bea53a5da07"
+    },
+    {
+      "file": "pattern-visitor.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/visitor/README.md",
+      "sha256": "d34b99fe515af9a767e658d5fe201891b5f79c6d52528f1fa37fd6bf2a3709a4"
+    },
+    {
+      "file": "pattern-dependency-injection.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/dependency-injection/README.md",
+      "sha256": "f9d9b47b1507f707f2207b5005d9f9efeb591bf5f57e57e3b83736b8c325453f"
+    },
+    {
+      "file": "pattern-repository.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/repository/README.md",
+      "sha256": "da9b02b4c523d71ff025cd492c9df765d99787cf440d9dc70e8e164a0d9a6351"
+    },
+    {
+      "file": "pattern-unit-of-work.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/unit-of-work/README.md",
+      "sha256": "d0614343e73c66d226acfc14a3346647e9d55db1dee8bd270ceb8787d8db4545"
+    },
+    {
+      "file": "pattern-circuit-breaker.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/circuit-breaker/README.md",
+      "sha256": "49df9a20e6ba63f68b060bd4964e347bde7f448a60e07bb035ec2565f5588d34"
+    },
+    {
+      "file": "pattern-saga.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/saga/README.md",
+      "sha256": "879fa04add394bec14345c91a566e531ea97005ea22feff416b22b08ca7aadce"
+    },
+    {
+      "file": "pattern-event-sourcing.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/event-sourcing/README.md",
+      "sha256": "5d53bd2e0e802ecd1fa0feaba3d4eae9f89daa3173fad46f617c331244b5a6a9"
+    },
+    {
+      "file": "pattern-command-query-responsibility-segregation.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/command-query-responsibility-segregation/README.md",
+      "sha256": "a3464452c586bbd755b9db7a4897ddba1b03502cbfe14ac8d95807f24b26a58f"
+    },
+    {
+      "file": "pattern-retry.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/retry/README.md",
+      "sha256": "da7378c7ea664f3f3f0acdbe2f3a7d8f8bbd6d6000df7c52a90f4037249b6bc0"
+    },
+    {
+      "file": "pattern-throttling.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/throttling/README.md",
+      "sha256": "a90facf830d0709d1ae38cd6738a7005795972a56afebcd54edece5dcbb4bf80"
+    },
+    {
+      "file": "pattern-sharding.md",
+      "url": "https://github.com/iluwatar/java-design-patterns/blob/4cabb204f240240bea319605a5ffa46ded728001/sharding/README.md",
+      "sha256": "0b7ca8aca1308a139e5071df2c386910dab0017bd24283ebd5e8d1a00d4b0272"
+    },
+    {
+      "file": "system-design-primer.md",
+      "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/README.md",
+      "sha256": "390a8cad315d703c10cfbdf6832c2f320882bd4c3feaf2cea78c820995903cf1"
+    }
+  ]
+}
