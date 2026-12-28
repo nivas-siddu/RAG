@@ -24,6 +24,14 @@ EXAMPLES = [
 
 @st.cache_resource(show_spinner="Loading models and index (first run takes a minute)...")
 def local_pipeline():
+    # Hosted deployments keep settings in Streamlit secrets; config.py reads env vars.
+    try:
+        for key, value in st.secrets.items():
+            if isinstance(value, str):
+                os.environ.setdefault(key, value)
+    except FileNotFoundError:  # no secrets.toml: local run
+        pass
+
     from config import get_settings
     from generation.pipeline import create_pipeline
 

@@ -48,6 +48,21 @@ For generated answers, copy `.env.example` to `.env` and set `LLM_PROVIDER`:
 PyTorch), `openai` and `azure`. After changing it, run `python -m ingestion.index` and re-calibrate
 `MIN_SIMILARITY`.
 
+## Host it on Streamlit Community Cloud
+
+At [share.streamlit.io](https://share.streamlit.io), create an app from this repository with
+entrypoint `app/main.py`, choose Python 3.13 under *Advanced settings*, and paste into *Secrets*:
+
+```toml
+EMBEDDING_PROVIDER = "onnx"
+LLM_PROVIDER = "extractive"
+```
+
+For generated answers use `LLM_PROVIDER = "openai"` and add `OPENAI_API_KEY`. The app then spends
+your API credit for anyone who can open it, so set a spending limit or keep the app private.
+The `local` provider is not supported there. Community Cloud installs `app/requirements.txt`,
+which leaves out PyTorch.
+
 ## Architecture
 
 ```
