@@ -1,0 +1,10 @@
+# Used by Streamlit Community Cloud, which prefers this file over the root one.
+# No PyTorch: set EMBEDDING_PROVIDER="onnx" (same all-MiniLM-L6-v2 model).
+chromadb>=1.0,<2
+tokenizers<1  # chromadb 1.x ONNX embeddings break on tokenizers 1.0
+streamlit>=1.40
+pydantic>=2.8
+pydantic-settings>=2.4
+openai>=1.40
+pypdf>=5.0
+requests>=2.32

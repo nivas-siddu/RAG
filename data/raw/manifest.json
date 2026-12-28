@@ -1,0 +1,111 @@
+{
+  "commit": "d443828423edf828d2ce50f05c2d394357c99bf9",
+  "license": "CC BY 4.0",
+  "documents": [
+    {
+      "file": "cloud-native-security.md",
+      "url": "https://kubernetes.io/docs/concepts/security/cloud-native-security/",
+      "sha256": "7043c4bcdee32392f951603ecb779dfc5e04f5be56b3bf5d8bb8eb50853e1fff"
+    },
+    {
+      "file": "pod-security-standards.md",
+      "url": "https://kubernetes.io/docs/concepts/security/pod-security-standards/",
+      "sha256": "468430055152f2671c9071bd8cddd2f15525ab7ee2f9059a8fb1f60af9238127"
+    },
+    {
+      "file": "pod-security-admission.md",
+      "url": "https://kubernetes.io/docs/concepts/security/pod-security-admission/",
+      "sha256": "8797794316084b9d6a26ccccf6b9a1b15e0ef9a244c04eab12379d95d2286cc4"
+    },
+    {
+      "file": "service-accounts.md",
+      "url": "https://kubernetes.io/docs/concepts/security/service-accounts/",
+      "sha256": "6cf544a6d9ffff27a22b202e7c516036604b0369f93e8a75267d800e531507c8"
+    },
+    {
+      "file": "pod-security-policy.md",
+      "url": "https://kubernetes.io/docs/concepts/security/pod-security-policy/",
+      "sha256": "dc3a62de40d3c99493f5af99867a686a8fd7f58aa2b33556c815ab6757e80a8b"
+    },
+    {
+      "file": "controlling-access.md",
+      "url": "https://kubernetes.io/docs/concepts/security/controlling-access/",
+      "sha256": "bf6f6c5c64a1e47fcbba4aebecdc7d0d361d85db7d50c68366bd4ede99f6eed2"
+    },
+    {
+      "file": "rbac-good-practices.md",
+      "url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+      "sha256": "66a7beea269cf055a305172a472d074527c07de5051ab5eb1ac4f811df78f81b"
+    },
+    {
+      "file": "secrets-good-practices.md",
+      "url": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/",
+      "sha256": "06b70ffff8db80ff9f5a456dc9d2fa653549d72b9514b8503864ed7d0637d33d"
+    },
+    {
+      "file": "multi-tenancy.md",
+      "url": "https://kubernetes.io/docs/concepts/security/multi-tenancy/",
+      "sha256": "4fa87adc3371db47420272e1219bd57742a9b5126c0d2b2b70b8738b3926c74d"
+    },
+    {
+      "file": "authentication-mechanisms.md",
+      "url": "https://kubernetes.io/docs/concepts/security/hardening-guide/authentication-mechanisms/",
+      "sha256": "faba8cc9fc8d4ec692d4cb7e1e88ed2875c1a4ad65037099762846f59920f17c"
+    },
+    {
+      "file": "api-server-bypass-risks.md",
+      "url": "https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/",
+      "sha256": "3dde8a39c384b325ec9e9bfa43e02730edc813a98fdf0cb1b9b67863269b9e5c"
+    },
+    {
+      "file": "linux-kernel-security-constraints.md",
+      "url": "https://kubernetes.io/docs/concepts/security/linux-kernel-security-constraints/",
+      "sha256": "0ec3d32e655e085c109d2365ec1bf7a4031a63fbf2a6231d4c64a8713af22634"
+    },
+    {
+      "file": "security-checklist.md",
+      "url": "https://kubernetes.io/docs/concepts/security/security-checklist/",
+      "sha256": "4b74af49b3ae24872698d14629b1fb5f5662b55e8e7cc69cabb2294d6931fe07"
+    },
+    {
+      "file": "application-security-checklist.md",
+      "url": "https://kubernetes.io/docs/concepts/security/application-security-checklist/",
+      "sha256": "af1aaa832ff4efdf316f65879d1b34d503bfa130e641046422c9511489d7366b"
+    },
+    {
+      "file": "secret.md",
+      "url": "https://kubernetes.io/docs/concepts/configuration/secret/",
+      "sha256": "bbec3d86b20eb8999e31c5abf311649fb648bace1e758730aaafd65a138253f9"
+    },
+    {
+      "file": "network-policies.md",
+      "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+      "sha256": "c5ab165e6c6d91f6abff48b06d57a57a600d7e8c5e91c3ced2cf0cf777e409a9"
+    },
+    {
+      "file": "rbac.md",
+      "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/",
+      "sha256": "b120961b770f1cf2a5bd234a415b88c3676eae5a9ee21f4d3eaa62687fd7e88d"
+    },
+    {
+      "file": "authentication.md",
+      "url": "https://kubernetes.io/docs/reference/access-authn-authz/authentication/",
+      "sha256": "ff7cb9c5e3224ac262a9daa662f81310e5d7d8433f72c1cf856a8ce8a3fc7702"
+    },
+    {
+      "file": "authorization.md",
+      "url": "https://kubernetes.io/docs/reference/access-authn-authz/authorization/",
+      "sha256": "ee14ff64beb73246c8909325abbdd069f882713dfd4d47d2daed258b08c3217c"
+    },
+    {
+      "file": "admission-controllers.md",
+      "url": "https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/",
+      "sha256": "55327eed1dfcb14612cc77e5b6cdfc35d1865cd8f656858364ea80eb9c3d0fce"
+    },
+    {
+      "file": "encrypt-data.md",
+      "url": "https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/",
+      "sha256": "aa9b1441b32a270db67ab41969c34fbf345f4c6ef898e7bb104afa9cea66fbbc"
+    }
+  ]
+}

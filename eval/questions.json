@@ -1,0 +1,32 @@
+{
+  "in_scope": [
+    {"q": "Are Kubernetes Secrets encrypted by default?", "doc": ["secret", "secrets-good-practices", "encrypt-data"], "answer_contains": "stored unencrypted"},
+    {"q": "What is the difference between a Role and a ClusterRole?", "doc": ["rbac"], "answer_contains": "ClusterRole"},
+    {"q": "What are the three Pod Security Standards profiles?", "doc": ["pod-security-standards"], "answer_contains": "Baseline"},
+    {"q": "Which namespace labels turn on Pod Security Admission enforcement?", "doc": ["pod-security-admission"], "answer_contains": "pod-security.kubernetes.io"},
+    {"q": "What happens to traffic when no NetworkPolicy selects a pod?", "doc": ["network-policies"], "answer_contains": "non-isolated"},
+    {"q": "Which encryption providers can protect data at rest in etcd?", "doc": ["encrypt-data"], "answer_contains": "aescbc"},
+    {"q": "Why is granting the escalate or bind verb risky?", "doc": ["rbac-good-practices", "rbac"], "answer_contains": "escalate"},
+    {"q": "What does the NodeRestriction admission plugin limit?", "doc": ["admission-controllers"], "answer_contains": "NodeRestriction"},
+    {"q": "Is PodSecurityPolicy still available?", "doc": ["pod-security-policy"], "answer_contains": "removed from Kubernetes in v1.25"},
+    {"q": "How do static pods bypass API server controls?", "doc": ["api-server-bypass-risks"], "answer_contains": "static Pod"},
+    {"q": "How does OpenID Connect authentication work with the API server?", "doc": ["authentication"], "answer_contains": "ID Token"},
+    {"q": "In what order are authorization modules checked?", "doc": ["authorization"], "answer_contains": "checked in sequence"},
+    {"q": "How can I restrict the syscalls a container is allowed to make?", "doc": ["linux-kernel-security-constraints", "pod-security-standards"], "answer_contains": "seccomp"},
+    {"q": "What are the options for isolating tenants sharing one cluster?", "doc": ["multi-tenancy"], "answer_contains": "Virtual Control Plane"},
+    {"q": "Should I use client certificates for user authentication in production?", "doc": ["authentication-mechanisms", "authentication"], "answer_contains": "client certificate"},
+    {"q": "How does a pod get a short-lived service account token?", "doc": ["service-accounts", "authentication", "secret"], "answer_contains": "TokenRequest"},
+    {"q": "What stages does an API request pass through before it is accepted?", "doc": ["controlling-access"], "answer_contains": "Admission Control"},
+    {"q": "Should application containers run as the root user?", "doc": ["application-security-checklist", "pod-security-standards", "security-checklist", "linux-kernel-security-constraints"], "answer_contains": "root user"}
+  ],
+  "out_of_scope": [
+    "What is the capital of France?",
+    "How do I bake a chocolate cake?",
+    "What was Infosys revenue last year?",
+    "Who won the 2022 football World Cup?",
+    "What is a good mutual fund for retirement?",
+    "How do I centre a div in CSS?",
+    "How do I configure an AWS S3 bucket lifecycle rule?",
+    "How do I set up a Kafka consumer group?"
+  ]
+}
