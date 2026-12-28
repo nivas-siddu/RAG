@@ -37,7 +37,7 @@ class Settings(BaseSettings):
     # Retrieval
     top_k: int = 4
     # Cosine similarity below which we refuse to answer. Calibrate with eval/evaluate.py.
-    min_similarity: float = 0.40
+    min_similarity: float = 0.45
 
     # Generation
     llm_provider: Literal["extractive", "openai", "azure", "local"] = "extractive"

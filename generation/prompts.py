@@ -12,9 +12,21 @@ Rules:
 - Be concise: a short paragraph or a short list."""
 
 
-def build_user_prompt(question: str, hits: list[Hit]) -> str:
+# Placed after the question because small models follow the nearest instruction best.
+# No example sentences here: a 1.5B model copied one out as its answer.
+INLINE_CITATIONS = (
+    "Answer from the sources only, citing the source number in square brackets after each claim."
+)
+CLOSING_CITATIONS = (
+    "Answer in at most three sentences using only the sources, then add a final line that starts "
+    "with 'Sources:' and lists the numbers, in square brackets, of the sources you used. "
+    f"If the sources say nothing about the topic of the question, reply only: {IDK}"
+)
+
+
+def build_user_prompt(question: str, hits: list[Hit], instruction: str = INLINE_CITATIONS) -> str:
     sources = "\n\n".join(
         f"[{number}] {hit.chunk.title} - {hit.chunk.section}\n{hit.chunk.text}"
         for number, hit in enumerate(hits, start=1)
     )
-    return f"Sources:\n\n{sources}\n\nQuestion: {question}\nAnswer (with citations):"
+    return f"Sources:\n\n{sources}\n\nQuestion: {question}\n\n{instruction}\nAnswer:"

@@ -4,7 +4,12 @@ import re
 from typing import Protocol
 
 from config import Settings
-from generation.prompts import IDK, SYSTEM_PROMPT, build_user_prompt
+from generation.prompts import (
+    CLOSING_CITATIONS,
+    IDK,
+    SYSTEM_PROMPT,
+    build_user_prompt,
+)
 from retrieval.embeddings import Embedder
 from retrieval.store import Hit
 
@@ -85,7 +90,8 @@ class LocalGenerator:
     def generate(self, question: str, hits: list[Hit]) -> str:
         messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": build_user_prompt(question, hits)},
+            {"role": "user",
+             "content": build_user_prompt(question, hits, CLOSING_CITATIONS)},
         ]
         output = self._load()(messages, max_new_tokens=self._max_tokens, do_sample=False,
                               return_full_text=False)
