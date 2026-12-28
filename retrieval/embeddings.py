@@ -25,7 +25,9 @@ class SentenceTransformerEmbedder:
         return self._model.encode(texts, normalize_embeddings=True, batch_size=64).tolist()
 
     def count_tokens(self, text: str) -> int:
-        return len(self._model.tokenizer.tokenize(text))
+        # verbose=False: counting long text is fine, so skip the "longer than 256" warning.
+        ids = self._model.tokenizer(text, add_special_tokens=False, verbose=False)["input_ids"]
+        return len(ids)
 
 
 class OnnxMiniLMEmbedder:
